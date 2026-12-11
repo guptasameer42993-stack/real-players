@@ -49,8 +49,28 @@ h2{font-size:21px;margin:20px 0 10px;font-weight:700;letter-spacing:.3px}.sech{d
 .livecard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(180deg,#0e1830,#0a1122);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
 .livecard b{font-size:19px;font-family:var(--fh);display:block;margin-top:6px}.livecard small{color:var(--m)}.livecard .btn{width:auto;margin:0;padding:11px 20px}
 .tc{padding:0;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#0e1830,#0a1122);border:1px solid #21386b;box-shadow:0 10px 28px #00000066,0 0 24px #2f7bff1f;margin-bottom:16px}
-.ban{position:relative;height:130px;background:radial-gradient(280px 110px at 50% 100%,#2f7bff55,transparent),linear-gradient(180deg,#0b1a3a,#0a1224)}
-.ban .art{display:block;width:100%;height:100%}.ban .tag{position:absolute;top:10px}.ban .tag.m{left:10px}.ban .tag.s{right:10px}
+.ban{
+  position:relative;
+  width:100%;
+  height:240px;
+  background:#080e1d;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.ban img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+  display:block;
+}
+
+.ban .art{
+  display:none;
+}.ban .tag{position:absolute;top:10px}.ban .tag.m{left:10px}.ban .tag.s{right:10px}
 .b-duo{background:radial-gradient(280px 110px at 50% 100%,#29a3ff55,transparent),linear-gradient(180deg,#0a2140,#091526)}.b-squad{background:radial-gradient(300px 110px at 50% 100%,#ffc83d33,transparent),linear-gradient(180deg,#0e1c3e,#091226)}
 .b-1v1{background:radial-gradient(280px 110px at 50% 100%,#ff5a7a33,transparent),linear-gradient(180deg,#101a38,#090f20)}.b-league{background:radial-gradient(280px 110px at 50% 100%,#ffc83d44,transparent),linear-gradient(180deg,#14193a,#0a0f22)}
 .tb{padding:12px 14px 14px}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px}.tt b{font-size:21px;font-weight:700;min-width:0}
