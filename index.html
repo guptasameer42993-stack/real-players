@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>REAL PLAYERS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fh:Rajdhani,"Arial Narrow",Inter,system-ui,sans-serif;--bg:#05070d;--card:#0d1526;--line:#1d2d52;--p:#2f7bff;--b:#29a3ff;--g:#ffc83d;--t:#eef2ff;--m:#8d9ac0;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0 auto;max-width:560px;min-height:100dvh;color:var(--t);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 480px at 50% -140px,#12306a55,transparent),var(--bg);padding:env(safe-area-inset-top,0px) 0 calc(86px + env(safe-area-inset-bottom,0px))}
+h1,h2,.brand,.btn,.seg button,.seg .chip,nav button,.tid,.bal,.stats b,.tstats b,.pod b{font-family:Rajdhani,"Arial Narrow",Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;padding:9px 12px;background:#05070dee;backdrop-filter:blur(10px);border-bottom:1px solid #12203f}
+.hl{width:36px;height:36px;border-radius:10px;object-fit:cover;flex:none;box-shadow:0 0 14px #2f7bff66}
+.brand{font-size:17px;font-weight:700;letter-spacing:1px;line-height:1;white-space:nowrap;min-width:0}.brand span{color:var(--b)}
+.brand small{display:block;color:var(--g);font:600 8px Inter,sans-serif;letter-spacing:1.6px;margin-top:3px}
+.sp{flex:1;min-width:0}.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 9px;font-size:12px;color:var(--t);cursor:pointer;white-space:nowrap;min-height:34px;font-family:inherit}
+@media (max-width:380px){.brand small{display:none}}
+section{display:none;padding:0 14px 16px;animation:fade .3s ease}section.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+h2{font-size:21px;margin:20px 0 10px;font-weight:700;letter-spacing:.3px}.sech{display:flex;justify-content:space-between;align-items:baseline}.sech a{color:var(--b);font-size:13px;cursor:pointer}
+.pagehead{display:flex;align-items:center;gap:10px;padding:14px 0 2px}.pagehead h1{margin:0;font-size:28px;letter-spacing:.5px}
+.back{width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--t);font-size:22px;cursor:pointer}
+.card{background:linear-gradient(180deg,#0e1830,#0a1122);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.panel{margin-bottom:8px}.empty{background:#0b1325;border:1px dashed var(--line);border-radius:16px;padding:22px 14px;text-align:center;color:var(--m);font-size:14px;line-height:1.5}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:7px 0}.row span:first-child{color:var(--m)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.6px;padding:4px 10px;border-radius:10px;background:#12234d;color:#8db4ff}
+.tag.open{background:#3a2c08;color:var(--g)}.tag.full{background:#3a1520;color:#ff8fa3}.tag.live{background:#3a1520;color:#ff7a90}.tag.done{background:#1a2440;color:var(--m)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:13px;font-weight:700;font-size:16px;letter-spacing:1px;color:#1a1200;background:linear-gradient(180deg,#ffd45e,#e5a200);cursor:pointer;margin-top:10px;box-shadow:0 6px 18px #ffc83d33;text-decoration:none;text-align:center}
+.btn:disabled{background:#1a2440;color:#6f7ca3;box-shadow:none;cursor:default}.btn.blue{background:linear-gradient(180deg,#3d8bff,#1f66e0);color:#fff;box-shadow:0 6px 18px #2f7bff44}
+.gold{color:var(--g);font-weight:700}.note{font-size:12px;color:var(--m);line-height:1.5}.ctr{text-align:center}
+.seg{display:flex;gap:5px;background:#080e1d;border:1px solid #12203f;border-radius:16px;padding:5px;margin:12px 0 14px}
+.seg button,.seg .chip{flex:1;min-width:0;background:none;border:0;border-radius:12px;color:var(--m);padding:10px 4px;font-size:15px;font-weight:700;letter-spacing:.8px;cursor:pointer;min-height:0}
+.seg .on{background:linear-gradient(180deg,#3d8bff,#1f66e0);color:#fff;box-shadow:0 0 16px #2f7bff66}
+.hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 16px;min-height:176px;background:radial-gradient(280px 190px at 88% 45%,#2f7bff55,transparent),linear-gradient(135deg,#0b1a3d,#060d1c);border:1px solid #2f7bff99;box-shadow:0 0 30px #2f7bff33;margin-top:12px}
+.heroTxt{position:relative;z-index:1;max-width:64%}.kick{display:inline-block;background:#3a2c08;color:var(--g);border-radius:10px;padding:4px 10px;font-weight:800;font-size:11px;letter-spacing:1px}
+.hero h1{font-size:25px;line-height:1.05;margin:10px 0 4px}.hero p{color:var(--m);font-size:13px;margin:0}.heroP small{display:block;color:var(--m);font-size:12px;margin-top:8px}.heroP b{font-size:30px;color:var(--g)}
+.heroArt{position:absolute;right:-8px;bottom:0;height:90%;width:44%}.hero .btn{display:inline-block;width:auto;padding:10px 22px;margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}.chips button{background:#0f1d3c;border:1px solid #1d3a74;color:#8db4ff;border-radius:14px;padding:8px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+.livecard{display:flex;justify-content:space-between;align-items:center;gap:10px;background:linear-gradient(180deg,#0e1830,#0a1122);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+.livecard b{font-size:19px;font-family:var(--fh);display:block;margin-top:6px}.livecard small{color:var(--m)}.livecard .btn{width:auto;margin:0;padding:11px 20px}
+.tc{padding:0;overflow:hidden;border-radius:22px;background:linear-gradient(180deg,#0e1830,#0a1122);border:1px solid #21386b;box-shadow:0 10px 28px #00000066,0 0 24px #2f7bff1f;margin-bottom:16px}
+.ban{position:relative;height:130px;background:radial-gradient(280px 110px at 50% 100%,#2f7bff55,transparent),linear-gradient(180deg,#0b1a3a,#0a1224)}
+.ban .art{display:block;width:100%;height:100%}.ban .tag{position:absolute;top:10px}.ban .tag.m{left:10px}.ban .tag.s{right:10px}
+.b-duo{background:radial-gradient(280px 110px at 50% 100%,#29a3ff55,transparent),linear-gradient(180deg,#0a2140,#091526)}.b-squad{background:radial-gradient(300px 110px at 50% 100%,#ffc83d33,transparent),linear-gradient(180deg,#0e1c3e,#091226)}
+.b-1v1{background:radial-gradient(280px 110px at 50% 100%,#ff5a7a33,transparent),linear-gradient(180deg,#101a38,#090f20)}.b-league{background:radial-gradient(280px 110px at 50% 100%,#ffc83d44,transparent),linear-gradient(180deg,#14193a,#0a0f22)}
+.tb{padding:12px 14px 14px}.tt{display:flex;justify-content:space-between;align-items:center;gap:8px}.tt b{font-size:21px;font-weight:700;min-width:0}
+.tid{background:#13224a;color:#8db4ff;border-radius:10px;padding:3px 9px;font-size:13px;white-space:nowrap}.ts{color:var(--m);font-size:13px;margin:4px 0 8px}
+.tstats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;margin:8px 0;gap:4px}.tstats small{display:block;color:var(--m);font-size:12px}.tstats b{font-size:19px;display:block;overflow-wrap:anywhere}
+.tslots{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;gap:8px;flex-wrap:wrap}.tslots span:last-child{color:var(--m)}
+.bar{height:7px;background:#16213f;border-radius:5px;overflow:hidden;margin:8px 0 2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--g));border-radius:5px}
+.room{margin-top:8px}.rm{display:flex;align-items:center;gap:10px;background:#0a1122;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}.rm span{color:var(--m);font-size:14px;width:80px}.rm b{flex:1;font-family:var(--fh);font-size:20px;letter-spacing:1px;overflow-wrap:anywhere}
+.copy{background:#13224a;border:0;color:#8db4ff;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;font-family:var(--fh);font-size:14px}.lockbox{background:#0a1122;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--m);font-size:14px;margin:8px 0}
+.pod{display:flex;justify-content:center;align-items:flex-end;gap:16px;margin:18px 0 16px}.pl{text-align:center;width:92px;font-size:13px}.pl span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}
+.pl .av{width:74px;height:74px;border-radius:50%;margin:auto;border:3px solid var(--p);background:#0d1a36;overflow:hidden}.pl.first .av{width:96px;height:96px;border-color:var(--g);box-shadow:0 0 26px #ffc83d55}
+.pl .av svg{width:100%;height:100%;display:block;margin-top:6px}.pod b{display:block;font-size:24px;color:var(--b)}.pod .first b{color:var(--g)}.pl small{display:block;color:var(--m)}.top3{display:flex;justify-content:space-around;margin:10px 0}
+.lb{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px solid #16264a;border-radius:16px;background:#0b1325;margin-bottom:8px;font-size:15px}
+.rk{width:36px;font-family:var(--fh);font-weight:700;color:var(--b);font-size:18px}.lb .sp{flex:1;min-width:0;overflow-wrap:anywhere}
+.elite{font-size:9px;background:var(--g);color:#000;border-radius:8px;padding:2px 6px;font-weight:800;margin-left:4px;white-space:nowrap}
+.idc .idrow{display:flex;gap:14px;align-items:center}.avatar{width:84px;height:84px;border-radius:50%;border:3px solid var(--g);background:#0d1a36;overflow:hidden;flex:none;box-shadow:0 0 20px #ffc83d44}.avatar svg{width:100%;height:100%;margin-top:8px}
+.idt{min-width:0}.idt b{font-family:var(--fh);font-size:28px;display:block;overflow-wrap:anywhere;line-height:1.1}.idt small{display:block;color:var(--m);margin:2px 0 6px}
+.xp{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.xph{display:flex;justify-content:space-between;font-size:13px;color:var(--m)}.xph b{font-family:var(--fh);font-size:19px}
+.xbar{height:8px;background:#16213f;border-radius:5px;overflow:hidden;margin-top:8px}.xbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--p),var(--g));transition:width .6s}
+.stats,.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.stats div,.tiles div{background:#0d1526;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stats small,.tiles small{display:block;color:var(--m);font-size:13px}.stats b,.tiles b{font-size:28px;color:var(--b)}.stats div:nth-child(n+3) b,.tiles div:nth-child(odd) b{color:var(--g)}
+.menu button{display:flex;justify-content:space-between;align-items:center;width:100%;background:#0b1325;border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--t);font-size:16px;margin-bottom:10px;cursor:pointer;font-family:Inter,sans-serif}.menu button::after{content:'›';color:var(--m);font-size:22px}
+.wal{background:linear-gradient(135deg,#2a1f05,#100c02);border:1px solid var(--g);border-radius:20px;padding:16px;box-shadow:0 0 26px #ffc83d1f}.pill{background:#3a2c08;color:var(--g);border-radius:10px;padding:5px 11px;font-size:12px;font-weight:800;display:inline-block}
+.wal small{display:block;color:var(--m);margin-top:12px}.bal{font-size:46px;font-weight:700;color:var(--g);line-height:1.1}.wbtn{display:flex;gap:10px;margin:12px 0 4px}.wbtn .btn{margin-top:0}
+label{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin:8px 0}input[type=color]{border:0;background:none;width:40px;height:28px}
+.plus{color:#5dff9a}.minus{color:#ff7a90}.demobar{position:relative;background:var(--g);color:#000;text-align:center;font-size:11px;font-weight:700;padding:4px;z-index:60}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--g);color:#000;padding:11px 16px;border-radius:12px;font-weight:700;font-size:13px;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center;z-index:70}.toast.show{opacity:1}
+nav{position:fixed;bottom:0;left:0;right:0;max-width:560px;margin:auto;display:flex;background:#060a14f5;border-top:1px solid #16264a;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px);z-index:30;box-shadow:0 -8px 26px #000a}
+nav button{flex:1;min-width:0;background:none;border:0;color:var(--m);padding:9px 0 8px;font-size:11px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:Inter,sans-serif}
+nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav button.on{color:var(--b);font-weight:600}nav button.on svg{filter:drop-shadow(0 0 6px #29a3ff)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.detail-banner {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  border-radius: 18px;
+}</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="avb" viewBox="0 0 100 100"><path d="M10 100c0-24 17-36 40-36s40 12 40 36z" fill="#10192e" stroke="#2f7bff" stroke-width="2.5"/><path d="M41 67l9 11 9-11" fill="none" stroke="#ffc83d" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="19" ry="22" fill="#10192e" stroke="#2f7bff" stroke-width="2.5"/><path d="M31 37a19 19 0 0 1 38 0v3H31z" fill="#0a1020" stroke="#2f7bff" stroke-width="2.5"/><rect x="33" y="41" width="34" height="13" rx="5" fill="#2f7bff"/></symbol>
+<symbol id="avg" viewBox="0 0 100 100"><path d="M10 100c0-24 17-36 40-36s40 12 40 36z" fill="#1a1608" stroke="#ffc83d" stroke-width="2.5"/><path d="M41 67l9 11 9-11" fill="none" stroke="#ffc83d" stroke-width="2.5"/><ellipse cx="50" cy="40" rx="19" ry="22" fill="#1a1608" stroke="#ffc83d" stroke-width="2.5"/><path d="M31 37a19 19 0 0 1 38 0v3H31z" fill="#0f0c04" stroke="#ffc83d" stroke-width="2.5"/><rect x="33" y="41" width="34" height="13" rx="5" fill="#ffc83d"/></symbol></defs></svg>
+<header><img class="hl" src="assets/logo-sm.webp" alt="REAL PLAYERS logo"><div class="brand">REAL <span>PLAYERS</span><small data-i="tag">PLAY • COMPETE • WIN</small></div>
+<div class="sp"></div><button class="chip" id="lang">हिं</button><button class="chip" id="coinChip">🪙 —</button><button class="chip" id="bell" aria-label="Notifications">🔔</button></header>
+
+<section id="home" class="on">
+<div class="hero"><div class="heroTxt"><span class="kick" data-i="feat">FEATURED</span><h1 id="heroT" data-i="hero">Free-entry e-sports. Sponsor prizes.</h1><p id="heroS" data-i="hero2">Join a match, play fair, climb the leaderboard.</p><div class="heroP" id="heroP"></div><button class="btn" id="heroB">VIEW TOURNAMENTS</button></div><svg class="heroArt" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="40" fill="#2f7bff2e"/><use href="#avg" x="6" y="4" width="88" height="96"/></svg></div>
+<div class="chips"><button onclick="goTours('Solo')">Solo</button><button onclick="goTours('Duo')">Duo</button><button onclick="goTours('Squad')">Squad</button><button onclick="goTours('1v1')">1v1</button></div>
+<div id="liveBox"></div>
+<div class="sech"><h2 data-i="live">Live &amp; Upcoming</h2></div><div id="homeList"></div>
+<div class="sech"><h2 data-i="top">Top Players</h2><a onclick="go('board')" data-i="all">See all</a></div><div class="top3" id="topBox"></div>
+<h2 data-i="winners">Recent Winners</h2><div class="panel" id="winners"></div>
+</section>
+
+<section id="tours"><div class="pagehead"><h1 data-i="nTours">Tournaments</h1></div><div class="seg" id="modeTabs"></div><div id="tourList"></div></section>
+<section id="detail">
+  <div class="pagehead">
+    <button class="back" onclick="go('tours')">‹</button>
+    <h1>Tournament Details</h1>
+  </div>
+  <div class="card">
+    <img class="detail-banner" src="assets/tournament-banner.png" alt="Tournament Banner">
+    <h2 id="detailName">Tournament Name</h2>
+    <div class="tstats">
+      <div><small>Prize Pool</small><b id="detailPrize">—</b></div>
+      <div><small>Entry Fee</small><b id="detailFee">—</b></div>
+      <div><small>Available Slots</small><b id="detailSlots">—</b></div>
+    </div>
+    <button class="btn" id="detailJoin">JOIN TOURNAMENT</button>
+  </div>
+</section>
+<section id="mine"><div class="pagehead"><button class="back" onclick="go('me')" aria-label="Back">‹</button><h1>My Joined Tournaments</h1></div><div class="seg" id="mineTabs"></div><div id="mineList"></div></section>
+
+<section id="board"><div class="pagehead"><h1 data-i="nBoard">Leaderboard</h1></div><div class="seg" id="tabs"></div><div id="lb"></div>
+<p class="note ctr">Ranking uses verified, admin-approved results only: 1 point per kill + placement bonus.</p></section>
+
+<section id="wallet"><div class="pagehead"><h1 data-i="nWallet">Wallet</h1></div>
+<div class="wal"><span class="pill">VIRTUAL WALLET · DEMO MODE</span><small>Total balance</small><div class="bal" id="wBal">—</div></div>
+<div class="tiles"><div><small>Coins earned</small><b id="wIn">—</b></div><div><small>Coins used</small><b id="wOut">—</b></div><div><small>Welcome bonus</small><b id="wBon">—</b></div><div><small>Referral</small><b id="wRef">—</b></div></div>
+<div class="wbtn"><button class="btn" disabled>ADD MONEY</button><button class="btn" disabled>WITHDRAW</button></div>
+<p class="note ctr">Deposits and withdrawals are disabled in demo mode. Coins are virtual and have no cash value.</p>
+<h2>Transaction history</h2><div class="panel" id="wHist"><div class="empty">Login to see your history.</div></div>
+<h2>Sponsor Prizes</h2><div class="panel" id="wPrize"><div class="empty">Login to see your sponsor prizes.</div></div></section>
+
+<section id="me"><div class="pagehead"><h1 data-i="nProfile">Profile</h1></div>
+<div class="card idc"><div class="idrow"><div class="avatar"><svg viewBox="0 0 100 100"><use href="#avb"/></svg></div><div class="idt"><b id="pName">Guest</b><small>Player ID: <span id="pId">—</span></small><span class="tag full" id="pBadge">Not logged in</span></div></div>
+<div class="xp"><div class="xph"><b class="gold" id="pXp">Level 1</b><span id="pXpN">0 / 250 XP</span></div><div class="xbar"><i id="pXpF"></i></div></div>
+<div class="row"><span>Game UID</span><span id="pUid">—</span></div><div class="row"><span>Referral code</span><span class="gold" id="pRef">—</span></div></div>
+<div class="stats"><div><small>Matches</small><b>0</b></div><div><small>Verified kills</small><b>0</b></div><div><small>Wins</small><b>0</b></div><div><small>Win rate</small><b>0%</b></div></div>
+<div class="menu"><button onclick="mineTab('done');go('mine')">My Matches</button><button onclick="go('mine')">My Joined Tournaments</button><button onclick="go('wallet')">My Rewards</button><button onclick="$('bell').click()">Notifications</button><button onclick="rules()">Game Rules</button><button onclick="support()">Contact Us</button></div>
+<h2>Admin · Branding</h2><div class="card"><label>Primary <input type="color" id="c1" value="#2f7bff"></label><label>Secondary <input type="color" id="c2" value="#29a3ff"></label><label>Highlight <input type="color" id="c3" value="#ffc83d"></label>
+<p class="note">Admins can change colors here. Logo, banners and fonts are set in the project files.</p></div></section>
+
+<nav><button class="on" data-s="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg><span data-i="nHome">Home</span></button>
+<button data-s="tours"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4M12 13v4M8 21h8M10 17h4"/></svg><span data-i="nTours">Tournaments</span></button>
+<button data-s="board"><svg viewBox="0 0 24 24"><path d="M6 20V10M12 20V4M18 20v-7"/></svg><span data-i="nBoard">Leaderboard</span></button>
+<button data-s="wallet"><svg viewBox="0 0 24 24"><path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7V6a2 2 0 0 1 2-2h12M16 14h3"/></svg><span data-i="nWallet">Wallet</span></button>
+<button data-s="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i="nProfile">Profile</span></button></nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* UI layer. In connected mode app.js replaces T / joined / CAP with live database values; the data below is DEMO SAMPLE data. */
+var $=function(i){return document.getElementById(i)};
+function E(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var T=[{id:2040,g:"Free Fire MAX",m:"Solo",f:"Free",p:"₹2,000",s:48,w:"Live now",st:"live",mp:"Bermuda"},
+{id:2041,g:"Free Fire MAX",m:"Solo",f:"Free",p:"₹5,000",s:32,w:"Today 8:00 PM",st:"open",mp:"Bermuda"},
+{id:2044,g:"Free Fire",m:"Duo",f:"Free",p:"₹3,000",s:20,w:"Tomorrow 7:30 PM",st:"open",team:2,mp:"Purgatory"},
+{id:2042,g:"BGMI",m:"Squad",f:"Free",p:"₹10,000",s:12,w:"Today 9:30 PM",st:"open",team:4,mp:"Erangel"},
+{id:2043,g:"COD Mobile",m:"1v1",f:"Free",p:"₹1,000",s:48,w:"Tomorrow 6:00 PM",st:"full",mp:"Nuketown"}];
+var joined={},CAP=48,MODE='Solo',MINE='upcoming',lang='en',TOP=[{username:"ShadowKing_07",points:980},{username:"NeonViper",points:945},{username:"RajaOP",points:910}],MODES=['Solo','Duo','Squad','1v1','League'];
+var I={en:{tag:"PLAY • COMPETE • WIN",feat:"FEATURED",hero:"Free-entry e-sports. Sponsor prizes.",hero2:"Join a match, play fair, climb the leaderboard.",live:"Live & Upcoming",top:"Top Players",all:"See all",winners:"Recent Winners",nHome:"Home",nTours:"Tournaments",nBoard:"Leaderboard",nWallet:"Wallet",nProfile:"Profile"},
+hi:{tag:"खेलो • जीतो • आगे बढ़ो",feat:"फ़ीचर्ड",hero:"फ्री एंट्री ई-स्पोर्ट्स। स्पॉन्सर इनाम।",hero2:"मैच जॉइन करो, ईमानदारी से खेलो, लीडरबोर्ड पर चढ़ो।",live:"लाइव और आने वाले",top:"टॉप खिलाड़ी",all:"सभी देखें",winners:"हाल के विजेता",nHome:"होम",nTours:"टूर्नामेंट",nBoard:"लीडरबोर्ड",nWallet:"वॉलेट",nProfile:"प्रोफ़ाइल"}};
+function applyI18n(){document.querySelectorAll('[data-i]').forEach(function(e){var v=I[lang][e.dataset.i];if(v)e.textContent=v})}
+function pad(n){return String(n).padStart(4,'0')}
+function av(x,y,w,c){return'<use href="#av'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'"/>'}
+function art(m){var s='<svg class="art" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">';
+ if(m==='Duo')s+='<circle cx="150" cy="86" r="48" fill="#2f7bff2a"/><circle cx="250" cy="86" r="48" fill="#ffc83d22"/>'+av(100,22,100,'b')+av(200,22,100,'g');
+ else if(m==='Squad')s+=av(24,34,96,'b')+av(108,34,96,'g')+av(196,34,96,'b')+av(280,34,96,'g');
+ else if(m==='1v1')s+=av(66,24,104,'b')+av(230,24,104,'g')+'<text x="200" y="84" text-anchor="middle" fill="#ffc83d" font-size="30" font-weight="800" font-family="Rajdhani,Arial">VS</text>';
+ else if(m==='League')s+='<circle cx="200" cy="80" r="50" fill="#ffc83d22"/><path d="M168 24h64v30a32 32 0 0 1-64 0z" fill="#ffc83d"/><path d="M168 32h-22v10a22 22 0 0 0 22 22M232 32h22v10a22 22 0 0 1-22 22" fill="none" stroke="#ffc83d" stroke-width="7"/><path d="M200 86v22m-26 0h52" stroke="#ffc83d" stroke-width="9" stroke-linecap="round"/>';
+ else s+='<circle cx="200" cy="84" r="54" fill="#2f7bff2a"/>'+av(148,20,104,'b');
+ return s+'</svg>'}
+function card(t){var team=t.team||1,j=joined[t.id],pct=Math.min(100,Math.round(t.s/CAP*100)),left=Math.max(0,CAP-t.s),closed=t.st!=="open"||t.s>=CAP,mk=String(t.m).toLowerCase().replace(/[^a-z0-9]/g,'');
+ var tg=t.st==="live"?['LIVE NOW','live']:t.st==="finished"?['FINISHED','done']:closed?['CLOSED','full']:['OPEN','open'];
+ return'<div class="card tc"><div class="ban b-'+mk+'" onclick="openDetail('+t.id+')" style="cursor:pointer">'+art(t.m)+'<span class="tag m">'+t.m.toUpperCase()+'</span><span class="tag s '+tg[1]+'">'+tg[0]+'</span></div><div class="tb">'+
+ '<div class="tt"><b>'+t.g+' · '+t.m+'</b><span class="tid">#RP-'+pad(t.id)+'</span></div><p class="ts">'+(t.mp&&t.mp!=="—"?t.mp+' · ':'')+t.w+'</p>'+
+ '<div class="tstats"><div><small>Prize pool</small><b class="gold">'+t.p+'</b></div><div><small>Entry fee</small><b>'+t.f+'</b></div><div><small>Per kill</small><b style="color:var(--b)">1 pt</b></div></div>'+
+ '<div class="tslots"><span>'+t.s+'/'+CAP+' players'+(team>1?' · '+Math.floor(CAP/team)+' teams max':'')+'</span><span>'+pct+'% filled · '+left+' left</span></div><div class="bar"><i style="width:'+pct+'%"></i></div>'+
+ (j?'<div class="note room">Room ID and password appear here 5 minutes before the match.</div>':'')+
+ '<button class="btn" onclick="join('+t.id+')" '+((closed||j)?'disabled':'')+'>'+(j?'JOINED ✔':closed?(t.st==='live'?'IN PROGRESS':'CLOSED'):'JOIN TOURNAMENT')+'</button></div></div>'}
+ function openDetail(id){
+ var t=T.find(function(x){return x.id==id});
+ if(!t)return;
+ $('detailName').textContent=t.g+' · '+t.m;
+ $('detailPrize').textContent=t.p;
+ $('detailFee').textContent=t.f;
+ $('detailSlots').textContent=Math.max(0,CAP-t.s)+' / '+CAP;
+ $('detailJoin').onclick=function(){join(t.id)};
+ $('detailJoin').disabled=t.st!=='open'||t.s>=CAP||joined[t.id];
+ go('detail');
+} function join(id){toast('Demo mode: connect Supabase in config.js to join')}
+function grp(t){return t.st==='live'?'live':t.st==='finished'?'done':'upcoming'}
+function mineCard(t){var r=(typeof ROOMS!=='undefined')&&ROOMS[t.id],c=(typeof CLAIMS!=='undefined')&&CLAIMS[t.id],x='';
+ var room=r?'<div class="rm"><span>Room ID</span><b>'+E(r.room_id||'—')+'</b><button class="copy" data-c="'+E(r.room_id||'')+'">COPY</button></div><div class="rm"><span>Password</span><b>'+E(r.room_password||'—')+'</b><button class="copy" data-c="'+E(r.room_password||'')+'">COPY</button></div><p class="note">Shown only to registered players.</p>':'<div class="lockbox">🔒 Room ID &amp; password will appear here 5 minutes before the match.</div>';
+ if(t.team>1&&typeof teamPanel==='function')x+='<button class="btn blue" onclick="teamPanel('+t.id+')">MANAGE TEAM</button>';
+ if((t.st==='live'||t.st==='finished')&&!c&&typeof claimStart==='function')x+='<button class="btn" onclick="claimStart('+t.id+')">SUBMIT KILLS &amp; PROOF</button>';
+ return'<div class="card"><div class="tt"><b>'+t.g+' · '+t.m+'</b><span class="tag open">REGISTERED</span></div><p class="ts">#RP-'+pad(t.id)+' · '+t.m+' · '+t.w+'</p>'+room+x+'<button class="btn blue" onclick="goTours(\''+t.m+'\')">VIEW DETAILS</button></div>'}
+function renderMine(){$('mineTabs').innerHTML=[['upcoming','UPCOMING'],['live','LIVE'],['done','DONE']].map(function(k){return'<button class="'+(MINE===k[0]?'on':'')+'" onclick="mineTab(\''+k[0]+'\')">'+k[1]+'</button>'}).join('');
+ var list=T.filter(function(t){return joined[t.id]&&grp(t)===MINE});
+ $('mineList').innerHTML=list.length?list.map(mineCard).join(''):'<div class="empty">'+(Object.keys(joined).length?'Nothing in this tab yet.':'You have not joined any tournament yet.')+'</div>'}
+function renderTop(){$('topBox').innerHTML=TOP.length?TOP.map(function(p,i){return'<div class="pl'+(i===0?' first':'')+'"><div class="av"><svg viewBox="0 0 100 100"><use href="#'+(i===0?'avg':'avb')+'"/></svg></div><span>'+E(p.username)+'</span></div>'}).join(''):'<div class="empty" style="width:100%">No ranked players yet.</div>'}
+function renderHero(){var f=T.filter(function(t){return t.st==='open'})[0],ht=$('heroT'),hs=$('heroS');
+ if(f){ht.removeAttribute('data-i');hs.removeAttribute('data-i');ht.innerHTML=f.g+' · '+f.m;hs.innerHTML=(f.mp&&f.mp!=="—"?f.mp+' · ':'')+f.w;$('heroP').innerHTML='<small>Prize pool</small><b>'+f.p+'</b>';$('heroB').textContent='JOIN NOW';$('heroB').onclick=function(){goTours(f.m)}}
+ else{ht.setAttribute('data-i','hero');hs.setAttribute('data-i','hero2');$('heroP').innerHTML='';$('heroB').textContent='VIEW TOURNAMENTS';$('heroB').onclick=function(){goTours()}}}
+function render(){var has={};T.forEach(function(t){has[t.m]=1});var ms=MODES.filter(function(m){return /^(Solo|Duo|Squad)$/.test(m)||has[m]});if(ms.indexOf(MODE)<0)MODE='Solo';
+ $('modeTabs').innerHTML=ms.map(function(m){return'<button class="'+(m===MODE?'on':'')+'" onclick="setMode(\''+m+'\')">'+m.toUpperCase()+'</button>'}).join('');
+ var list=T.filter(function(t){return t.m===MODE});$('tourList').innerHTML=list.length?list.map(card).join(''):'<div class="empty">No '+MODE+' tournaments right now.<br>Check back soon.</div>';
+ var live=T.filter(function(t){return t.st==='live'})[0],up=T.filter(function(t){return t.st!=='live'&&t.st!=='finished'}).slice(0,2);
+ $('liveBox').innerHTML=live?'<div class="livecard"><div><span class="tag live">● LIVE</span><b>'+live.g+' · '+live.m+'</b><small>'+live.s+' players in match</small></div><button class="btn blue" onclick="goTours(\''+live.m+'\')">DETAILS</button></div>':'';
+ $('homeList').innerHTML=up.length?up.map(card).join(''):'<div class="empty">No upcoming tournaments yet.</div>';renderHero();renderMine();renderTop();applyI18n()}
+function go(s){document.querySelectorAll('section').forEach(function(e){e.classList.remove('on')});document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.s===(s==='mine'?'me':s))});$(s).classList.add('on');scrollTo(0,0)}
+function setMode(m){MODE=m;render()}function goTours(m){if(m)MODE=m;render();go('tours')}function mineTab(k){MINE=k;renderMine()}
+function toast(m){var e=$('toast');e.textContent=m;e.className='toast show';clearTimeout(toast.t);toast.t=setTimeout(function(){e.className='toast'},2600)}
+function copyTxt(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Copied')},function(){toast('Copy not allowed')});else toast('Copy not supported')}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.copy');if(b)copyTxt(b.dataset.c)});
+function rules(){var h='<h2 style="margin-top:0">Game Rules</h2><p class="note" style="font-size:14px">• Registration closes when all slots are filled. Late entry is blocked.<br>• Room ID and password appear 5 minutes before the match, only to registered players.<br>• Entry is free. Prizes are sponsor-funded. Coins are virtual.<br>• Points: 1 per verified kill + placement bonus (1st 10, 2nd 7, 3rd 5).<br>• Results count only after an admin approves your screenshot proof.<br>• Cheating or fake proof leads to penalties or a ban.</p>';if(typeof openM==='function')openM(h);else toast('Rules: free entry, verified results only')}
+function support(){go('me');var e=$('dK');if(e)e.scrollIntoView({behavior:'smooth',block:'center'});else toast('Login to contact support')}
+function lbHtml(rows){if(!rows.length)return'<div class="empty">No verified results yet.<br>Play a tournament to enter the leaderboard.</div>';
+ var o=[rows[1],rows[0],rows[2]],n=[2,1,3],pod='<div class="pod">'+o.map(function(p,i){if(!p)return'';var f=n[i]===1;return'<div class="pl'+(f?' first':'')+'"><div class="av"><svg viewBox="0 0 100 100"><use href="#'+(f?'avg':'avb')+'"/></svg></div><span>'+E(p.username)+'</span><b>#'+n[i]+'</b><small>'+p.points+' pts</small></div>'}).join('')+'</div>';
+ return pod+rows.slice(3).map(function(p,i){return'<div class="lb"><div class="rk">#'+(i+4)+'</div><div class="sp">'+E(p.username)+' <span class="elite">ELITE 100</span></div><b class="gold">'+p.points+' pts</b></div>'}).join('')}
+var players=[["ShadowKing_07",980],["NeonViper",945],["RajaOP",910],["PriyaFF",884],["BlazeX",860],["GhostAim",842]],scale={Daily:.1,Weekly:.4,Monthly:.8,"All-time":1.6};
+function lb(k){document.querySelectorAll('#tabs button').forEach(function(b){b.className='chip'+(b.textContent===k?' on':'')});$('lb').innerHTML=lbHtml(players.map(function(p){return{username:p[0],points:Math.round(p[1]*scale[k])}}))}
+var tb=$('tabs');Object.keys(scale).forEach(function(k){var b=document.createElement('button');b.className='chip';b.textContent=k;b.onclick=function(){lb(k)};tb.appendChild(b)});lb('Daily');
+$('winners').innerHTML=players.slice(0,3).map(function(p){return'<div class="lb"><div class="rk">🏆</div><div class="sp">'+E(p[0])+'</div><span class="note">Sample</span></div>'}).join('');
+document.querySelectorAll('nav button').forEach(function(b){b.onclick=function(){go(b.dataset.s)}});
+$('lang').onclick=function(){lang=lang==='en'?'hi':'en';this.textContent=lang==='en'?'हिं':'EN';render()};
+$('bell').onclick=function(){toast('No new notifications')};
+['c1','c2','c3'].forEach(function(id,i){$(id).oninput=function(){document.documentElement.style.setProperty(['--p','--b','--g'][i],this.value)}});
+render();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>

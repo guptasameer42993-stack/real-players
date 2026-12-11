@@ -1,0 +1,1 @@
+window.RP_CONFIG={url:"https://xomotxtdljnwdxtyqbdd.supabase.co",key:"sb_publishable_MMEuQ8fapILSTvM_5JjJGQ_4EhBADgB"};

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>REAL PLAYERS · Admin</title>
+<style>
+:root{--bg:#0a0a12;--card:#14141f;--p:#9b30ff;--b:#2f7bff;--g:#ffc83d;--t:#f2f2f8;--m:#9a9ab0;color-scheme:dark;box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--t);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:14px}
+header{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #2a2a3d;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:1px}.brand small{display:block;color:var(--g);font-size:9px;letter-spacing:2px}
+.sp{flex:1}#who{color:var(--m);font-size:12px}
+#tabs{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid #2a2a3d}
+#tabs button{flex:none;background:var(--card);border:1px solid #2a2a3d;color:var(--m);border-radius:20px;padding:7px 14px;cursor:pointer;font-size:13px}
+#tabs button.on{color:#000;background:var(--g);border-color:var(--g);font-weight:700}
+main{max-width:1150px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid #2a2a3d;border-radius:14px;padding:14px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
+label{display:block;font-size:12px;color:var(--m)}
+input,select{width:100%;margin-top:4px;background:#0a0a12;border:1px solid #2a2a3d;color:var(--t);border-radius:10px;padding:9px;font-size:14px}
+input.n{width:80px}input[type=file]{padding:6px;font-size:12px}
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--p),var(--b));cursor:pointer}
+.sm{border:1px solid #2a2a3d;background:#1c1c2c;color:var(--t);border-radius:8px;padding:5px 9px;font-size:12px;cursor:pointer;margin:1px}
+.sm.bad{color:#ff7a90}.sm.ok{color:#5dff9a}button:disabled{opacity:.5;cursor:default}
+.tw{overflow-x:auto;margin-bottom:14px}table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:8px;border-bottom:1px solid #22222f;text-align:left;vertical-align:middle;font-size:13px}th{color:var(--m);font-size:11px;text-transform:uppercase}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#1f2a52;color:#8db4ff}
+.tag.ok{background:#12351f;color:#5dff9a}.tag.warn{background:#3a3010;color:var(--g)}.tag.bad{background:#3a1520;color:#ff7a90}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.stats div{background:var(--card);border-radius:12px;padding:12px;text-align:center}.stats b{display:block;font-size:20px;color:var(--g)}.stats small{color:var(--m)}
+.note{color:var(--m)}.bad{color:#ff7a90}h3{margin:16px 0 8px}small{color:var(--m)}code{font-size:11px;color:#8db4ff}
+.row2{display:flex;gap:8px;align-items:end}.row2 input{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--g);color:#000;padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:.3s;pointer-events:none;max-width:90%}
+.toast.show{opacity:1}.toast.bad{background:#ff5470;color:#fff}
+#gate{max-width:380px;margin:12vh auto;padding:16px}
+header{background:linear-gradient(90deg,#17112a,#0a0a12)}#tabs{position:sticky;top:0;background:var(--bg);z-index:5}
+.stats div{border:1px solid #2a2a3d;transition:.2s}.stats div:hover{border-color:var(--g);transform:translateY(-2px)}tr:hover td{background:#171726}
+</style></head><body>
+<div id="gate"><div class="card"><div class="brand">REAL PLAYERS<small>ADMIN PANEL</small></div>
+<p class="note">Authorised administrators only.</p>
+<label>Email<input id="lgMail" type="email" autocomplete="username"></label>
+<label>Password<input id="lgPass" type="password" autocomplete="current-password"></label>
+<p id="lgMsg" class="bad"></p>
+<button class="btn" id="lgBtn" style="width:100%">LOGIN</button>
+<button class="btn" id="lgG" style="width:100%;margin-top:8px;background:#fff;color:#111">CONTINUE WITH GOOGLE</button></div></div>
+<div id="app" hidden>
+<header><div class="brand">REAL PLAYERS<small>ADMIN PANEL</small></div><div class="sp"></div><span id="who"></span><button class="sm" data-a="logout" data-id="">LOGOUT</button></header>
+<div id="tabs">
+<button data-a="tab" data-id="dash">Dashboard</button><button data-a="tab" data-id="tours">Tournaments</button><button data-a="tab" data-id="players">Players</button>
+<button data-a="tab" data-id="results">Results</button><button data-a="tab" data-id="proofs">Kill Proofs</button><button data-a="tab" data-id="board">Leaderboard</button><button data-a="tab" data-id="disputes">Disputes</button>
+<button data-a="tab" data-id="prizes">Sponsor Prizes</button><button data-a="tab" data-id="coins">Coin Ledger</button><button data-a="tab" data-id="logs">Audit Logs</button></div>
+<main id="main"></main></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.106.1"></script>
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body></html>
