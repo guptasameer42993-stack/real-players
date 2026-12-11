@@ -155,13 +155,9 @@ hi:{tag:"खेलो • जीतो • आगे बढ़ो",feat:"फ़�
 function applyI18n(){document.querySelectorAll('[data-i]').forEach(function(e){var v=I[lang][e.dataset.i];if(v)e.textContent=v})}
 function pad(n){return String(n).padStart(4,'0')}
 function av(x,y,w,c){return'<use href="#av'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+w+'"/>'}
-function art(m){var s='<svg class="art" viewBox="0 0 400 130" preserveAspectRatio="xMidYMax meet" aria-hidden="true">';
- if(m==='Duo')s+='<circle cx="150" cy="86" r="48" fill="#2f7bff2a"/><circle cx="250" cy="86" r="48" fill="#ffc83d22"/>'+av(100,22,100,'b')+av(200,22,100,'g');
- else if(m==='Squad')s+=av(24,34,96,'b')+av(108,34,96,'g')+av(196,34,96,'b')+av(280,34,96,'g');
- else if(m==='1v1')s+=av(66,24,104,'b')+av(230,24,104,'g')+'<text x="200" y="84" text-anchor="middle" fill="#ffc83d" font-size="30" font-weight="800" font-family="Rajdhani,Arial">VS</text>';
- else if(m==='League')s+='<circle cx="200" cy="80" r="50" fill="#ffc83d22"/><path d="M168 24h64v30a32 32 0 0 1-64 0z" fill="#ffc83d"/><path d="M168 32h-22v10a22 22 0 0 0 22 22M232 32h22v10a22 22 0 0 1-22 22" fill="none" stroke="#ffc83d" stroke-width="7"/><path d="M200 86v22m-26 0h52" stroke="#ffc83d" stroke-width="9" stroke-linecap="round"/>';
- else s+='<circle cx="200" cy="84" r="54" fill="#2f7bff2a"/>'+av(148,20,104,'b');
- return s+'</svg>'}
+function art(m){
+ return '<img class="art" src="tournament-banner.png" alt="REAL PLAYERS ESPORTS" style="width:100%;height:130px;object-fit:contain;display:block">';
+  }
 function card(t){var team=t.team||1,j=joined[t.id],pct=Math.min(100,Math.round(t.s/CAP*100)),left=Math.max(0,CAP-t.s),closed=t.st!=="open"||t.s>=CAP,mk=String(t.m).toLowerCase().replace(/[^a-z0-9]/g,'');
  var tg=t.st==="live"?['LIVE NOW','live']:t.st==="finished"?['FINISHED','done']:closed?['CLOSED','full']:['OPEN','open'];
  return'<div class="card tc"><div class="ban b-'+mk+'" onclick="openDetail('+t.id+')" style="cursor:pointer">'+art(t.m)+'<span class="tag m">'+t.m.toUpperCase()+'</span><span class="tag s '+tg[1]+'">'+tg[0]+'</span></div><div class="tb">'+
