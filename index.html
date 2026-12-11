@@ -221,7 +221,7 @@ return '<img class="art" src="tournament-banner.png" alt="REAL PLAYERS ESPORTS" 
 function card(t){var team=t.team||1,j=joined[t.id],pct=Math.min(100,Math.round(t.s/CAP*100)),left=Math.max(0,CAP-t.s),closed=t.st!=="open"||t.s>=CAP,mk=String(t.m).toLowerCase().replace(/[^a-z0-9]/g,'');
  var tg=t.st==="live"?['LIVE NOW','live']:t.st==="finished"?['FINISHED','done']:closed?['CLOSED','full']:['OPEN','open'];
  return'<div class="card tc"><div class="ban b-'+mk+'" onclick="openDetail('+t.id+')" style="cursor:pointer">'+
-'<img class="tour-poster" src="tournament-banner.png" alt="REAL PLAYERS Poster" loading="lazy">'+
+'<img class="tour-poster" src="assets/tournament-banner.png" alt="REAL PLAYERS Poster" loading="lazy">'+
 '<span class="tag m">'+t.m.toUpperCase()+'</span><span class="tag s '+tg[1]+'">'+tg[0]+'</span></div><div class="tb">'+
  '<div class="tt"><b>'+t.g+' · '+t.m+'</b><span class="tid">#RP-'+pad(t.id)+'</span></div><p class="ts">'+(t.mp&&t.mp!=="—"?t.mp+' · ':'')+t.w+'</p>'+
  '<div class="tstats"><div><small>Prize pool</small><b class="gold">'+t.p+'</b></div><div><small>Entry fee</small><b>'+t.f+'</b></div><div><small>Per kill</small><b style="color:var(--b)">1 pt</b></div></div>'+
