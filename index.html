@@ -119,23 +119,26 @@ nav svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;st
     max-width:52%;
   }
 
-  .ban{
-  aspect-ratio:4 / 3;
+  .tc .ban{
+  width:100%;
+  aspect-ratio:16 / 9;
   height:auto !important;
-  overflow:hidden;
+  min-height:0 !important;
   position:relative;
+  overflow:hidden;
 }
 
-.ban .tour-poster{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  display:block;
+.tc .tour-poster{
   position:absolute;
   inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
 }
 
-.ban .tag{
+.tc .ban .tag{
   z-index:2;
 }
 </style></head><body>
